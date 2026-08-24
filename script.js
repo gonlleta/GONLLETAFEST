@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GONLLETAFEST INTERACTIVE ENGINE & REAL-TIME GUEST SYNC
+   GONLLETAFEST INTERACTIVE ENGINE & REAL-TIME CLOUD GUEST DATABASE
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,11 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
         datetime: '2026-08-29T20:00',
         location: 'Boat Club Campana',
         alias: 'gonlletaa',
-        phone: '', // Número de WhatsApp de Gonza (opcional para envio directo)
+        phone: '', 
         dresscode: 'Lo que pinte',
         adminPassword: '1974',
-        // Endpoint gratuito de sincronización en la nube para invitados
-        cloudEndpoint: 'https://formsubmit.co/ajax/gonlletafest@gmail.com'
+        // Endpoint REST en la Nube en tiempo real para todos los invitados
+        cloudApiUrl: 'https://crudcrud.com/api/3553db16df5448c9b53372adc259d3cb/guests'
     };
 
     // Render configuration to UI
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         triggerConfetti();
     });
 
-    // --- 5. INSTANT AUDIO PLAYBACK ENGINE ---
+    // --- 5. INSTANT AUTOMATIC AUDIO PLAYBACK ENGINE ---
     const bgAudio = document.getElementById('bg-music');
     const soundBtn = document.getElementById('sound-btn');
     let hasPlayedAudio = false;
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const enableAudioEvents = ['click', 'touchstart', 'scroll', 'keydown'];
     function handleUserGesture() {
-        if (!hasPlayedAudio || bgAudio.paused) {
+        if (!hasPlayedAudio || (bgAudio && bgAudio.paused)) {
             playAudio();
         }
         enableAudioEvents.forEach(evt => window.removeEventListener(evt, handleUserGesture));
@@ -227,6 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     enableAudioEvents.forEach(evt => window.addEventListener(evt, handleUserGesture, { once: true }));
 
     soundBtn?.addEventListener('click', () => {
+        if (!bgAudio) return;
         if (bgAudio.paused) {
             playAudio();
         } else {
@@ -251,14 +252,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 7. RSVP GUEST DATABASE & LOCAL STORAGE + CLOUD SYNC ---
+    // --- 7. RSVP GUEST DATABASE (LOCAL + REALTIME CLOUD SYNC) ---
     function getGuestList() {
         return JSON.parse(localStorage.getItem('gonlletafest_rsvps')) || [];
     }
 
-    function saveGuest(guest) {
+    function saveGuestLocal(guest) {
         const list = getGuestList();
-        // Check for duplicates
         const exists = list.some(g => g.name.toLowerCase() === guest.name.toLowerCase() && g.date === guest.date);
         if (!exists) {
             list.unshift(guest);
@@ -291,28 +291,23 @@ document.addEventListener('DOMContentLoaded', () => {
             notes: notes || '-'
         };
 
-        // Guardar localmente en el dispositivo
-        saveGuest(guestData);
+        // 1. Guardar localmente
+        saveGuestLocal(guestData);
 
         triggerConfetti();
 
-        // Enviar copia en segundo plano a la nube
-        try {
-            fetch(appConfig.cloudEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({
-                    Nombre: name,
-                    Asistencia: attendance === 'YES' ? 'SÍ' : 'NO',
-                    SocioBoatClub: isMember === 'SI' ? 'SÍ' : 'NO',
-                    TemaDJ: song || 'Ninguno',
-                    Notas: notes || 'Ninguna',
-                    Fecha: guestData.date
-                })
-            }).catch(err => console.log('Cloud sync info sent.'));
-        } catch(err) {}
+        // 2. ENVIAR A LA BASE DE DATOS EN LA NUBE EN TIEMPO REAL
+        fetch(appConfig.cloudApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(guestData)
+        }).then(res => res.json()).then(data => {
+            console.log('Invitado guardado exitosamente en la nube en tiempo real:', data);
+        }).catch(err => {
+            console.error('Error guardando en la nube:', err);
+        });
 
-        // Construir mensaje de WhatsApp
+        // 3. Preparar mensaje de WhatsApp
         let message = `¡Hola Gonza! ⚡ Confirmo mi asistencia para *${appConfig.title}*:\n\n`;
         message += `👤 *Nombre:* ${name}\n`;
         message += `🎉 *Asistencia:* ${attendance === 'YES' ? '¡SÍ, VOY DE UNA! 🔥' : 'Lamentablemente no puedo ir 😢'}\n`;
@@ -328,13 +323,13 @@ document.addEventListener('DOMContentLoaded', () => {
             ? `https://wa.me/${phoneNum}?text=${encodedMsg}`
             : `https://api.whatsapp.com/send?text=${encodedMsg}`;
 
-        alert(`¡Gracias ${name}! Tu confirmación ha sido registrada 🎉\nSe abrirá WhatsApp para enviar tu mensaje a Gonza.`);
+        alert(`¡Gracias ${name}! Tu confirmación se ha registrado en la lista en tiempo real 🎉`);
         rsvpForm.reset();
         
         window.open(whatsappUrl, '_blank');
     });
 
-    // --- 8. HTML PASSWORD MODAL & ADMIN GUEST LIST MODAL ---
+    // --- 8. HTML PASSWORD MODAL & REALTIME ADMIN GUEST LIST MODAL ---
     const passModal = document.getElementById('password-modal');
     const closePassModal = document.getElementById('close-password-modal');
     const passForm = document.getElementById('password-form');
@@ -366,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = passInput.value.trim();
         if (val.toLowerCase() === appConfig.adminPassword.toLowerCase()) {
             passModal.classList.remove('active');
-            renderAdminTable();
+            fetchAndRenderAdminTable();
             adminModal.classList.add('active');
         } else {
             passErrorMsg.style.display = 'block';
@@ -375,9 +370,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    function renderAdminTable() {
-        const list = getGuestList();
-        
+    async function fetchAndRenderAdminTable() {
+        tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--cyan-neon); padding: 20px;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando lista de confirmados en tiempo real...</td></tr>`;
+
+        let list = getGuestList();
+
+        try {
+            const res = await fetch(appConfig.cloudApiUrl);
+            if (res.ok) {
+                const cloudList = await res.json();
+                if (Array.isArray(cloudList)) {
+                    cloudList.forEach(cloudGuest => {
+                        saveGuestLocal({
+                            id: cloudGuest.id || Date.now(),
+                            date: cloudGuest.date || 'Reciente',
+                            name: cloudGuest.name,
+                            attendance: cloudGuest.attendance,
+                            isMember: cloudGuest.isMember,
+                            song: cloudGuest.song,
+                            notes: cloudGuest.notes
+                        });
+                    });
+                    list = getGuestList();
+                }
+            }
+        } catch (err) {
+            console.log('Usando copia local de lista de invitados:', err);
+        }
+
+        renderTableWithData(list);
+    }
+
+    function renderTableWithData(list) {
         const total = list.length;
         const yesCount = list.filter(g => g.attendance === 'SÍ' || g.attendance === 'YES').length;
         const noCount = list.filter(g => g.attendance === 'NO').length;
@@ -389,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('stat-socios').textContent = sociosCount;
 
         if (list.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 20px;">No hay confirmaciones registradas en este dispositivo aún.<br><small style="color:var(--cyan-neon)">Recuerda que cada invitado al confirmar te envía su ficha directamente por WhatsApp.</small></td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 20px;">No hay confirmaciones guardadas aún.</td></tr>`;
             return;
         }
 
@@ -415,7 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
     exportExcelBtn?.addEventListener('click', () => {
         const list = getGuestList();
         if (list.length === 0) {
-            alert('No hay confirmaciones locales guardadas en este dispositivo para exportar. Revisa los mensajes recibidos por WhatsApp.');
+            alert('No hay datos guardados para exportar.');
             return;
         }
 
@@ -445,9 +469,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // CLEAR ALL RSVPS
     clearRsvpsBtn?.addEventListener('click', () => {
-        if (confirm('¿Estás seguro de que deseas vaciar la lista de confirmados de este dispositivo?')) {
+        if (confirm('¿Estás seguro de que deseas vaciar la lista de confirmados?')) {
             localStorage.removeItem('gonlletafest_rsvps');
-            renderAdminTable();
+            fetchAndRenderAdminTable();
         }
     });
 
