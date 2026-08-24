@@ -7,12 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const appConfig = {
         title: 'GONLLETAFEST',
         datetime: '2026-08-29T20:00',
+        endTime: '02:00',
         location: 'Boat Club Campana',
         alias: 'gonlletaa',
         phone: '', 
         dresscode: 'Lo que pinte',
         adminPassword: '1974',
-        // Endpoint REST en la Nube en tiempo real para todos los invitados
         cloudApiUrl: 'https://crudcrud.com/api/3553db16df5448c9b53372adc259d3cb/guests'
     };
 
@@ -33,9 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const targetDate = new Date(appConfig.datetime);
         if (!isNaN(targetDate)) {
-            const options = { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' };
-            const formatted = targetDate.toLocaleDateString('es-ES', options).toUpperCase();
-            if (dateTextEl) dateTextEl.textContent = formatted;
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            const formattedDate = targetDate.toLocaleDateString('es-ES', options).toUpperCase();
+            if (dateTextEl) dateTextEl.textContent = `${formattedDate} • 20:00 HS A 02:00 HS 🌙`;
         }
     }
 
@@ -291,23 +291,19 @@ document.addEventListener('DOMContentLoaded', () => {
             notes: notes || '-'
         };
 
-        // 1. Guardar localmente
         saveGuestLocal(guestData);
-
         triggerConfetti();
 
-        // 2. ENVIAR A LA BASE DE DATOS EN LA NUBE EN TIEMPO REAL
         fetch(appConfig.cloudApiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(guestData)
         }).then(res => res.json()).then(data => {
-            console.log('Invitado guardado exitosamente en la nube en tiempo real:', data);
+            console.log('Invitado guardado exitosamente en la nube:', data);
         }).catch(err => {
             console.error('Error guardando en la nube:', err);
         });
 
-        // 3. Preparar mensaje de WhatsApp
         let message = `¡Hola Gonza! ⚡ Confirmo mi asistencia para *${appConfig.title}*:\n\n`;
         message += `👤 *Nombre:* ${name}\n`;
         message += `🎉 *Asistencia:* ${attendance === 'YES' ? '¡SÍ, VOY DE UNA! 🔥' : 'Lamentablemente no puedo ir 😢'}\n`;
@@ -323,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? `https://wa.me/${phoneNum}?text=${encodedMsg}`
             : `https://api.whatsapp.com/send?text=${encodedMsg}`;
 
-        alert(`¡Gracias ${name}! Tu confirmación se ha registrado en la lista en tiempo real 🎉`);
+        alert(`¡Gracias ${name}! Tu confirmación se ha registrado correctamente 🎉`);
         rsvpForm.reset();
         
         window.open(whatsappUrl, '_blank');
@@ -479,11 +475,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('add-calendar-btn')?.addEventListener('click', () => {
         const start = new Date(appConfig.datetime);
         if (isNaN(start)) return;
-        const end = new Date(start.getTime() + 7 * 60 * 60 * 1000);
+        const end = new Date("2026-08-30T02:00:00");
 
         const formatDate = (date) => date.toISOString().replace(/-|:|\.\d\d\d/g, "");
 
-        const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(appConfig.title)}&dates=${formatDate(start)}/${formatDate(end)}&details=${encodeURIComponent('Cumpleaños GONLLETAFEST en Boat Club Campana 🎉')}&location=${encodeURIComponent(appConfig.location)}`;
+        const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(appConfig.title)}&dates=${formatDate(start)}/${formatDate(end)}&details=${encodeURIComponent('Cumpleaños GONLLETAFEST en Boat Club Campana (20:00 hs a 02:00 hs) 🎉')}&location=${encodeURIComponent(appConfig.location)}`;
         
         window.open(calUrl, '_blank');
     });

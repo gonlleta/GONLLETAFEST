@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
     <!-- Background Animated Canvas -->
@@ -59,7 +59,7 @@
 
                 <div class="date-chip">
                     <i class="fa-regular fa-calendar-check"></i>
-                    <span id="display-date-text">SÁBADO 29 DE AGOSTO • 20:00 HS</span>
+                    <span id="display-date-text">SÁBADO 29 DE AGOSTO • 20:00 HS A 02:00 HS 🌙</span>
                 </div>
 
                 <!-- Countdown Timer -->
@@ -145,7 +145,7 @@
             </div>
         </section>
 
-        <!-- Info Grid (Location, Dress Code, Calendar) -->
+        <!-- Info Grid (Location, Schedule, Dress Code, Calendar) -->
         <section class="section-container">
             <h2 class="section-title">
                 <i class="fa-solid fa-circle-info"></i> DETALLES DEL EVENTO
@@ -159,6 +159,14 @@
                     <a id="maps-link" href="https://www.google.com/maps/search/?api=1&query=Boat+Club+Campana" target="_blank" class="btn-text">
                         Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
+                </div>
+
+                <!-- Schedule Card -->
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Horario</h3>
+                    <p>De <strong>20:00 hs</strong> hasta las <strong>02:00 hs</strong> 🌙</p>
+                    <span style="font-size: 0.8rem; color: var(--gold-neon); font-weight: 700;">¡El cumple es hasta las 2 AM!</span>
                 </div>
 
                 <!-- Dress Code Card -->
@@ -327,7 +335,7 @@
                     <button id="export-excel-btn" class="btn btn-primary btn-sm">
                         <i class="fa-solid fa-file-excel"></i> Descargar Lista (Excel / CSV)
                     </button>
-                    <button id="clear-rsvps-btn" class="btn btn-danger btn-sm">
+                    <button id="clear-rsvps-btn" class="btn-danger btn-sm">
                         <i class="fa-solid fa-trash"></i> Vaciar Lista
                     </button>
                 </div>
@@ -335,6 +343,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=14"></script>
+    <script src="script.js?v=15"></script>
 </body>
 </html>
