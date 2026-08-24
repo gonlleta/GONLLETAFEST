@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>GONLLETAFEST ⚡ Invitación Oficial de Cumpleaños</title>
+    <meta name="description" content="¡Estás invitado a GONLLETAFEST! Únete al festival de cumpleaños más épico de la temporada en Boat Club Campana.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+    <!-- Background Animated Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Background Music Element -->
+    <audio id="bg-music" loop autoplay preload="auto">
+        <source src="musica.mp3.mp3" type="audio/mpeg">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="app-container">
+        <!-- Floating Navigation & Audio Control -->
+        <header class="top-nav">
+            <div class="badge-vip">
+                <i class="fa-solid fa-ticket"></i> VIP PASS
+            </div>
+            <div class="nav-actions">
+                <button id="sound-btn" class="icon-btn-sound playing" title="Música de Cumpleaños">
+                    <i class="fa-solid fa-volume-high"></i> <span id="sound-btn-text">MÚSICA 🎵</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-card">
+                <div class="hero-badge">OFFICIAL INVITATION</div>
+                
+                <h1 class="main-title neon-text" id="display-title">GONLLETAFEST</h1>
+                
+                <p class="hero-subtitle">
+                    <span class="sparkle">✨</span> THE ULTIMATE BIRTHDAY EXPERIENCE <span class="sparkle">✨</span>
+                </p>
+
+                <div class="date-chip">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span id="display-date-text">SÁBADO 29 DE AGOSTO • 20:00 HS</span>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <div class="timer-box">
+                        <span class="number" id="cd-days">00</span>
+                        <span class="label">Días</span>
+                    </div>
+                    <div class="timer-colon">:</div>
+                    <div class="timer-box">
+                        <span class="number" id="cd-hours">00</span>
+                        <span class="label">Horas</span>
+                    </div>
+                    <div class="timer-colon">:</div>
+                    <div class="timer-box">
+                        <span class="number" id="cd-minutes">00</span>
+                        <span class="label">Min</span>
+                    </div>
+                    <div class="timer-colon">:</div>
+                    <div class="timer-box">
+                        <span class="number" id="cd-seconds">00</span>
+                        <span class="label">Seg</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#rsvp" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-check-to-slot"></i> CONFIRMAR ASISTENCIA
+                    </a>
+                    <button id="confetti-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-champagne-glasses"></i> CELEBRAR 🎉
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Red Warning Card: BYOB / Alcohol -->
+        <section class="section-container">
+            <div class="red-alert-card">
+                <div class="red-alert-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="red-alert-content">
+                    <span class="red-alert-tag">AVISO IMPORTANTE 🚨</span>
+                    <p class="red-alert-text">Lleven su propio alcohol, el cumpleañero no toma 🍺🚫</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Large Gift Section -->
+        <section class="section-container">
+            <div class="gift-banner-card">
+                <div class="gift-header">
+                    <i class="fa-solid fa-gift gift-big-icon"></i>
+                    <h2>REGALO DE CUMPLEAÑOS 💸</h2>
+                </div>
+                <p class="gift-quote-large">"Es mejor regalo tu plata que tu presencia"</p>
+                
+                <div class="alias-large-box">
+                    <div class="alias-info">
+                        <span class="alias-label">ALIAS DE MERCADO PAGO / BANCO</span>
+                        <span class="alias-value">gonlletaa</span>
+                    </div>
+                    <button id="copy-alias-btn" class="btn-copy-large">
+                        <i class="fa-regular fa-copy"></i> COPIAR ALIAS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collaborative Spotify Playlist Banner -->
+        <section class="section-container">
+            <div class="spotify-banner-card">
+                <div class="spotify-header">
+                    <i class="fa-brands fa-spotify spotify-big-icon"></i>
+                    <h2>PLAYLIST COLABORATIVA 🎧</h2>
+                </div>
+                <p class="spotify-desc">¡Suma tus temas favoritos directamente a la playlist oficial de GONLLETAFEST en Spotify!</p>
+                
+                <a href="https://open.spotify.com/playlist/1IYqAzpnKWR9s8z8wRSPjp?si=f70071e59e2b475c&pt=0129e347f70c9cd9cc33b33a46fdf3d8" target="_blank" rel="noopener noreferrer" class="btn btn-spotify btn-glow-green">
+                    <i class="fa-brands fa-spotify"></i> AGREGAR CANCIONES EN SPOTIFY
+                </a>
+            </div>
+        </section>
+
+        <!-- Info Grid (Location, Dress Code, Calendar) -->
+        <section class="section-container">
+            <h2 class="section-title">
+                <i class="fa-solid fa-circle-info"></i> DETALLES DEL EVENTO
+            </h2>
+            <div class="info-grid">
+                <!-- Location Card -->
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3>Ubicación</h3>
+                    <p id="display-location">Boat Club Campana</p>
+                    <a id="maps-link" href="https://www.google.com/maps/search/?api=1&query=Boat+Club+Campana" target="_blank" class="btn-text">
+                        Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- Dress Code Card -->
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <h3>Dress Code</h3>
+                    <p id="display-dresscode">Lo que pinte</p>
+                </div>
+
+                <!-- Calendar Card -->
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-calendar-plus"></i></div>
+                    <h3>Agenda</h3>
+                    <p>Agrega el evento a tu calendario para recibir recordatorios automáticos.</p>
+                    <button id="add-calendar-btn" class="btn-text">
+                        Agregar a Google Calendar <i class="fa-solid fa-calendar-days"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Form Section -->
+        <section id="rsvp" class="section-container">
+            <div class="rsvp-card">
+                <h2 class="section-title text-center">
+                    <i class="fa-solid fa-paper-plane"></i> CONFIRMACIÓN RSVP
+                </h2>
+                <p class="rsvp-desc">Por favor confirma tu asistencia antes del evento para organizar la comida y la bebida 🍹</p>
+
+                <form id="rsvp-form">
+                    <div class="form-group">
+                        <label for="guest-name"><i class="fa-solid fa-user"></i> Tu Nombre Completo</label>
+                        <input type="text" id="guest-name" placeholder="Ej: Lucas Pérez" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-circle-question"></i> ¿Asistirás?</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="attendance" value="YES" checked>
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-fire"></i> ¡De una, ahí estaré! 🔥
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="attendance" value="NO">
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-heart-crack"></i> No podré ir 😢
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-anchor"></i> ¿Sos socio/a del Boat Club?</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="is_member" value="SI" checked>
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-id-card"></i> Sí, soy socio/a ⚓
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="is_member" value="NO">
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-user-xmark"></i> No soy socio/a
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="song-request"><i class="fa-solid fa-music"></i> ¿Qué tema no puede faltar en la fiesta?</label>
+                        <input type="text" id="song-request" placeholder="Ej: Bizarrap, Duki, Pepas, Techno...">
+                        <div class="form-sub-action">
+                            <a href="https://open.spotify.com/playlist/1IYqAzpnKWR9s8z8wRSPjp?si=f70071e59e2b475c&pt=0129e347f70c9cd9cc33b33a46fdf3d8" target="_blank" rel="noopener noreferrer" class="spotify-link-sm">
+                                <i class="fa-brands fa-spotify"></i> O agregarlo a la Playlist en Spotify ➔
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dietary-notes"><i class="fa-solid fa-utensils"></i> Restricciones alimenticias / notas</label>
+                        <input type="text" id="dietary-notes" placeholder="Ej: Vegetariano, Celíaco, N/A">
+                    </div>
+
+                    <button type="submit" class="btn btn-whatsapp btn-glow">
+                        <i class="fa-brands fa-whatsapp"></i> CONFIRMAR MI ASISTENCIA
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer & Guest List Admin Link -->
+        <footer class="main-footer">
+            <p>⚡ GONLLETAFEST 2026 • Boat Club Campana</p>
+            <div class="admin-footer-action">
+                <button id="view-rsvps-btn" class="btn-text-sm">
+                    <i class="fa-solid fa-lock"></i> Ver Lista de Confirmados (Solo Gonza)
+                </button>
+            </div>
+            <p class="sub-footer">Comparte el link con tus invitados</p>
+        </footer>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-lock"></i> Acceso Anfitrión</h3>
+                <button id="close-password-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 0.9rem;">
+                    Ingresa la contraseña secreta para ver la lista de confirmados:
+                </p>
+                <form id="password-form">
+                    <div class="form-group">
+                        <input type="password" id="admin-pass-input" placeholder="Ingresa la contraseña..." required>
+                        <p id="pass-error-msg" style="color: #ff3b30; font-size: 0.85rem; margin-top: 8px; display: none;">
+                            ❌ Contraseña incorrecta. Inténtalo de nuevo.
+                        </p>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">
+                        <i class="fa-solid fa-key"></i> INGRESAR AL PANEL
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guest List Admin Modal -->
+    <div id="rsvp-admin-modal" class="modal-overlay">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-users-rectangle"></i> Lista de Confirmados</h3>
+                <button id="close-rsvp-admin" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-stats-bar">
+                    <div class="stat-pill"><i class="fa-solid fa-users"></i> Total: <strong id="stat-total">0</strong></div>
+                    <div class="stat-pill success"><i class="fa-solid fa-check"></i> Asisten: <strong id="stat-yes">0</strong></div>
+                    <div class="stat-pill danger"><i class="fa-solid fa-xmark"></i> No van: <strong id="stat-no">0</strong></div>
+                    <div class="stat-pill info"><i class="fa-solid fa-anchor"></i> Socios: <strong id="stat-socios">0</strong></div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="rsvp-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Nombre</th>
+                                <th>Asiste</th>
+                                <th>Socio Boat</th>
+                                <th>Tema DJ</th>
+                                <th>Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rsvp-table-body">
+                            <!-- Dynamic rows loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="admin-actions">
+                    <button id="export-excel-btn" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-file-excel"></i> Descargar Lista (Excel / CSV)
+                    </button>
+                    <button id="clear-rsvps-btn" class="btn btn-danger btn-sm">
+                        <i class="fa-solid fa-trash"></i> Vaciar Lista
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=14"></script>
+</body>
+</html>
